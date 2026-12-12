@@ -1,0 +1,15 @@
+---
+description: Coding standard for this Electron and Vue repository. Follow AGENTS.md.
+alwaysApply: true
+---
+
+# Coding standard
+
+Before editing this repository, read and follow `AGENTS.md` at the repository root. That file is the bilingual standard.
+
+- Keep the main process, the preload bridge, and the renderer MVVM separate. Do not add a parallel MVC or MVP layer.
+- Put new source in the directory `AGENTS.md` names for that role. The repository root is for toolchain entry points.
+- UI components forward actions. Feature modules own policy. The main process owns the window and does not parse the page.
+- Release every listener, observer, and animation frame you register. Check that a window still exists before using it.
+- Do not block the main process, and do not send one IPC message per move or resize event.
+- Use Electron's drag region and resizable window for frameless move and resize.

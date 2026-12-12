@@ -1,0 +1,74 @@
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  color-scheme: dark;
+}
+
+.window,
+.window * {
+  box-sizing: border-box;
+}
+
+button,
+canvas {
+  font: inherit;
+}
+
+.window {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--fg);
+  background: var(--fill);
+  user-select: none;
+  overflow: hidden;
+  cursor: default;
+}
+
+.theme-night {
+  --fg: #f4f5f7;
+  --muted: rgba(244, 245, 247, 0.62);
+  --menu: #2a2c33;
+  --hover: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.12);
+  --drop: rgba(176, 214, 255, 0.92);
+  --drop-splash: rgba(198, 226, 255, 0.9);
+  color-scheme: dark;
+}
+
+.theme-day {
+  --fg: #1a1b1e;
+  --muted: rgba(26, 27, 30, 0.55);
+  --menu: #ffffff;
+  --hover: rgba(0, 0, 0, 0.06);
+  --line: rgba(0, 0, 0, 0.12);
+  --drop: rgba(36, 98, 168, 0.82);
+  --drop-splash: rgba(36, 98, 168, 0.72);
+  color-scheme: light;
+}
+
+.theme-night.glass-off {
+  --fill: #1a1b1e;
+}
+
+.theme-day.glass-off {
+  --fill: #f4f5f7;
+}
+
+.theme-night.glass-on {
+  --fill: rgba(14, 16, 22, var(--glass-alpha, 0.35));
+}
+
+.theme-day.glass-on {
+  --fill: rgba(255, 255, 255, var(--glass-alpha, 0.35));
+}
+
+html[data-glass-backend='css'] .glass-on {
+  backdrop-filter: blur(26px) saturate(1.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+}
