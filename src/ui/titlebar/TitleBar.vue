@@ -1,5 +1,5 @@
 <script setup>
-import { toggleMenu, useMenu } from '../../features/menu/useMenu.js'
+import { toggleClockMenu, toggleMenu, useMenu } from '../../features/menu/useMenu.js'
 import {
   closeWindow,
   minimizeWindow,
@@ -7,19 +7,30 @@ import {
   toggleMaximize,
   useWindowControls,
 } from '../../features/window/useWindowControls.js'
+import ClockMenu from '../menu/ClockMenu.vue'
 import MenuPanel from '../menu/MenuPanel.vue'
 import './titlebar.css'
 
-const { menuOpen } = useMenu()
+const { menuOpen, clockMenuOpen } = useMenu()
 const { maximized } = useWindowControls()
 </script>
 
 <template>
   <header class="titlebar" @dblclick="onTitleDoubleClick">
-    <button id="menu-button" type="button" class="menu-button" @click.stop="toggleMenu">
-      <span>菜单</span>
-      <span class="caret">{{ menuOpen ? '▴' : '▾' }}</span>
-    </button>
+    <div class="menu-anchor">
+      <button id="menu-button" type="button" class="menu-button" @click.stop="toggleMenu">
+        <span>菜单</span>
+        <span class="caret">{{ menuOpen ? '▴' : '▾' }}</span>
+      </button>
+      <MenuPanel v-if="menuOpen" />
+    </div>
+    <div class="menu-anchor">
+      <button id="clock-menu-button" type="button" class="menu-button" @click.stop="toggleClockMenu">
+        <span>时钟</span>
+        <span class="caret">{{ clockMenuOpen ? '▴' : '▾' }}</span>
+      </button>
+      <ClockMenu v-if="clockMenuOpen" />
+    </div>
     <div class="title-spacer"></div>
     <div class="caption">
       <button type="button" class="caption-button" aria-label="最小化" @click="minimizeWindow">
@@ -33,6 +44,5 @@ const { maximized } = useWindowControls()
         <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" /></svg>
       </button>
     </div>
-    <MenuPanel v-if="menuOpen" />
   </header>
 </template>

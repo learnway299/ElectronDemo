@@ -2,21 +2,31 @@ import { ref, watch } from 'vue'
 import { desktop } from '../desktop.js'
 
 const menuOpen = ref(false)
+const clockMenuOpen = ref(false)
 
 let listening = false
 let stopDismiss = () => {}
 let stopWatch = () => {}
 
 export function useMenu() {
-  return { menuOpen }
+  return { menuOpen, clockMenuOpen }
 }
 
 export function toggleMenu() {
-  menuOpen.value = !menuOpen.value
+  const next = !menuOpen.value
+  menuOpen.value = next
+  if (next) clockMenuOpen.value = false
+}
+
+export function toggleClockMenu() {
+  const next = !clockMenuOpen.value
+  clockMenuOpen.value = next
+  if (next) menuOpen.value = false
 }
 
 export function closeMenu() {
   menuOpen.value = false
+  clockMenuOpen.value = false
 }
 
 function onKeyDown(event) {
@@ -28,10 +38,10 @@ function onWindowBlur() {
 }
 
 function onWindowPointerDown(event) {
-  if (event.button !== 0 || !menuOpen.value) return
+  if (event.button !== 0 || (!menuOpen.value && !clockMenuOpen.value)) return
   const target = event.target
   if (!(target instanceof Element)) return
-  if (target.closest('.menu, #menu-button')) return
+  if (target.closest('.menu, #menu-button, #clock-menu-button')) return
   closeMenu()
   if (target.closest('#stage')) event.stopPropagation()
 }
@@ -43,8 +53,8 @@ export function startMenu() {
   window.addEventListener('pointerdown', onWindowPointerDown, true)
   window.addEventListener('blur', onWindowBlur)
   stopDismiss = desktop()?.onDismissMenu(closeMenu) || (() => {})
-  stopWatch = watch(menuOpen, (open) => {
-    desktop()?.setMenuOpen(open)
+  stopWatch = watch([menuOpen, clockMenuOpen], () => {
+    desktop()?.setMenuOpen(menuOpen.value || clockMenuOpen.value)
   })
 }
 

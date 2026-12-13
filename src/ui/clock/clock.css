@@ -1,0 +1,228 @@
+.flip-clock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  -webkit-app-region: no-drag;
+  cursor: grab;
+  touch-action: none;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.flip-clock:active {
+  cursor: grabbing;
+}
+
+.flip-clock.rect {
+  width: 292px;
+  height: 112px;
+  border-radius: 18px;
+}
+
+.flip-clock.circle {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+}
+
+.theme-night.glass-off .flip-clock {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 46%),
+    #24262e;
+}
+
+.theme-day.glass-off .flip-clock {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.9), transparent 42%),
+    #fbfcfe;
+  box-shadow: 0 14px 32px rgba(26, 27, 30, 0.14), inset 0 1px 0 #fff;
+}
+
+.theme-night.glass-on .flip-clock {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 48%),
+    rgba(18, 20, 28, var(--glass-alpha, 0.35));
+}
+
+.theme-day.glass-on .flip-clock {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.72), transparent 46%),
+    rgba(255, 255, 255, var(--glass-alpha, 0.35));
+}
+
+html[data-glass-backend='css'] .glass-on .flip-clock {
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.flip-face {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flip-clock.circle .flip-face {
+  gap: 3px;
+  transform: scale(0.78);
+}
+
+.colon {
+  width: 8px;
+  align-self: center;
+  height: 22px;
+  position: relative;
+}
+
+.colon::before,
+.colon::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.72;
+}
+
+.colon::before { top: 4px; }
+.colon::after { bottom: 4px; }
+
+.digit {
+  --digit-h: 52px;
+  position: relative;
+  width: 36px;
+  height: var(--digit-h);
+  border-radius: 7px;
+  font: 700 32px 'Segoe UI', 'Bahnschrift', sans-serif;
+  line-height: var(--digit-h);
+  font-variant-numeric: tabular-nums;
+  perspective: 520px;
+}
+
+.flip-clock.circle .digit {
+  --digit-h: 44px;
+  width: 30px;
+  font-size: 26px;
+}
+
+.digit-half,
+.digit-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.digit-half span,
+.digit-flap span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--digit-h);
+  line-height: var(--digit-h);
+  text-align: center;
+}
+
+.digit-top,
+.digit-flap-top {
+  top: 0;
+  border-radius: 7px 7px 0 0;
+}
+
+.digit-top span,
+.digit-flap-top span {
+  top: 0;
+}
+
+.digit-bottom,
+.digit-flap-bottom {
+  bottom: 0;
+  border-radius: 0 0 7px 7px;
+}
+
+.digit-bottom span,
+.digit-flap-bottom span {
+  bottom: 0;
+}
+
+.theme-night .digit-half,
+.theme-night .digit-flap {
+  background: linear-gradient(#343844, #23262e);
+  color: #f4f6fb;
+}
+
+.theme-day .digit-half,
+.theme-day .digit-flap {
+  background: linear-gradient(#ffffff, #e7ebf2);
+  color: #1a1b1e;
+}
+
+.digit-flap-top {
+  z-index: 3;
+  transform-origin: center bottom;
+  animation: flap-down 0.28s ease-in both;
+}
+
+.digit-flap-bottom {
+  z-index: 2;
+  transform-origin: center top;
+  transform: rotateX(90deg);
+  animation: flap-up 0.28s ease-out 0.28s both;
+}
+
+.digit-flap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
+
+.digit-flap-top::after {
+  opacity: 0;
+  animation: flap-dim 0.28s ease-in both;
+}
+
+.digit-flap-bottom::after {
+  opacity: 0.4;
+  animation: flap-clear 0.28s ease-out 0.28s both;
+}
+
+.digit::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.5px);
+  height: 1px;
+  background: rgba(0, 0, 0, 0.38);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes flap-down {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-90deg); }
+}
+
+@keyframes flap-up {
+  from { transform: rotateX(90deg); }
+  to { transform: rotateX(0deg); }
+}
+
+@keyframes flap-dim {
+  from { opacity: 0; }
+  to { opacity: 0.4; }
+}
+
+@keyframes flap-clear {
+  from { opacity: 0.4; }
+  to { opacity: 0; }
+}
