@@ -30,7 +30,7 @@ export function closeWindow() {
 
 export function onTitleDoubleClick(event) {
   if (platform.value !== 'darwin') return
-  if (event.target instanceof Element && event.target.closest('button, .menu')) return
+  if (event.target instanceof Element && event.target.closest('button, .menu, .tab, .add-button')) return
   toggleMaximize()
 }
 

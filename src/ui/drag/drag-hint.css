@@ -1,0 +1,52 @@
+.hint-window.window {
+  background: transparent;
+}
+
+.hint-card {
+  height: 100%;
+  border-radius: 10px;
+  border: 1.5px solid var(--hint-line);
+  background: var(--hint);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--fg);
+}
+
+.hint-bar {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+}
+
+.hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hint-line);
+}
+
+.hint-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 12px 8px;
+  font-size: 13px;
+}
+
+.hint-chip {
+  height: 28px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--hint);
+  box-shadow: inset 0 0 0 1.5px var(--hint-line);
+  border-left: 2px solid var(--hint-line);
+}

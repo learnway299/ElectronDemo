@@ -3,7 +3,7 @@ const SOLID = {
   day: '#f4f5f7',
 }
 
-let appearance = { glass: false, theme: 'night' }
+let appearanceState = { glass: false, theme: 'night', clarity: 70 }
 
 function supportsAcrylic() {
   if (process.platform !== 'win32') return false
@@ -21,38 +21,61 @@ function usesTransparentWindow() {
   return !(process.platform === 'win32' && supportsAcrylic())
 }
 
-function readAppearance(next) {
-  const source = next && typeof next === 'object' ? next : {}
+function appearance() {
   return {
-    glass: source.glass === true,
-    theme: source.theme === 'day' ? 'day' : 'night',
+    glass: appearanceState.glass,
+    theme: appearanceState.theme,
+    clarity: appearanceState.clarity,
   }
 }
 
-function applyAppearance(win, next) {
+function readAppearance(next) {
+  const source = next && typeof next === 'object' ? next : {}
+  const clarity = Number(source.clarity)
+  return {
+    glass: source.glass === true,
+    theme: source.theme === 'day' ? 'day' : 'night',
+    clarity: Number.isFinite(clarity)
+      ? Math.min(100, Math.max(0, Math.round(clarity)))
+      : appearanceState.clarity,
+  }
+}
+
+function commitAppearance(next) {
+  appearanceState = readAppearance(next)
+  return appearance()
+}
+
+function startupMaterial() {
+  return supportsAcrylic() && appearanceState.glass ? 'acrylic' : null
+}
+
+function paintAppearance(win) {
   if (!win || win.isDestroyed()) return false
-  appearance = readAppearance(next)
-  const solid = SOLID[appearance.theme]
+  const solid = SOLID[appearanceState.theme]
+  const glass = appearanceState.glass
 
   if (process.platform === 'darwin') {
-    win.setVibrancy(appearance.glass ? 'under-window' : null)
+    win.setVibrancy(glass ? 'under-window' : null)
   }
   if (supportsAcrylic()) {
-    win.setBackgroundMaterial(appearance.glass ? 'acrylic' : 'none')
+    win.setBackgroundMaterial(glass ? 'acrylic' : 'none')
   }
 
-  if (usesTransparentWindow()) {
+  if (usesTransparentWindow() || glass) {
     win.setBackgroundColor('#00000000')
     return true
   }
-  win.setBackgroundColor(appearance.glass ? '#00000000' : solid)
+  win.setBackgroundColor(solid)
   return true
 }
 
 module.exports = {
   SOLID,
-  appearance: () => appearance,
+  appearance,
+  commitAppearance,
+  paintAppearance,
+  startupMaterial,
   glassBackend,
   usesTransparentWindow,
-  applyAppearance,
 }

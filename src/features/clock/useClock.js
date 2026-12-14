@@ -1,9 +1,9 @@
 import { ref, watch } from 'vue'
 
 const visible = ref(false)
-const shape = ref('rect')
+const shape = ref('sharp')
 const x = ref(16)
-const y = ref(56)
+const y = ref(48)
 const digits = ref(['0', '0', '0', '0', '0', '0'])
 
 let timeout = 0
@@ -51,7 +51,7 @@ export function toggleVisible() {
 }
 
 export function toggleShape() {
-  shape.value = shape.value === 'circle' ? 'rect' : 'circle'
+  shape.value = shape.value === 'round' ? 'sharp' : 'round'
 }
 
 export function placeClock(nextX, nextY, limits) {

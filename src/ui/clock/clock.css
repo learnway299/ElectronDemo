@@ -11,22 +11,17 @@
   color: var(--fg);
   border: 1px solid var(--line);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  width: 292px;
+  height: 112px;
+  border-radius: 0;
+}
+
+.flip-clock.round {
+  border-radius: 18px;
 }
 
 .flip-clock:active {
   cursor: grabbing;
-}
-
-.flip-clock.rect {
-  width: 292px;
-  height: 112px;
-  border-radius: 18px;
-}
-
-.flip-clock.circle {
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
 }
 
 .theme-night.glass-off .flip-clock {
@@ -65,11 +60,6 @@ html[data-glass-backend='css'] .glass-on .flip-clock {
   gap: 4px;
 }
 
-.flip-clock.circle .flip-face {
-  gap: 3px;
-  transform: scale(0.78);
-}
-
 .colon {
   width: 8px;
   align-self: center;
@@ -102,12 +92,6 @@ html[data-glass-backend='css'] .glass-on .flip-clock {
   line-height: var(--digit-h);
   font-variant-numeric: tabular-nums;
   perspective: 520px;
-}
-
-.flip-clock.circle .digit {
-  --digit-h: 44px;
-  width: 30px;
-  font-size: 26px;
 }
 
 .digit-half,

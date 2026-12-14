@@ -1,17 +1,22 @@
-let menuIsOpen = false
+const openIds = new Set()
 
-function setMenuOpen(open) {
-  menuIsOpen = open === true
+function setMenuOpen(contents, open) {
+  if (!contents || contents.isDestroyed()) return
+  if (open === true) openIds.add(contents.id)
+  else openIds.delete(contents.id)
 }
 
-function resetMenuSession() {
-  menuIsOpen = false
+function dismissContents(list) {
+  for (const contents of list) {
+    if (!contents || contents.isDestroyed()) continue
+    if (!openIds.has(contents.id)) continue
+    openIds.delete(contents.id)
+    contents.send('window:dismiss-menu')
+  }
 }
 
-function dismissMenu(win) {
-  if (!menuIsOpen || !win || win.isDestroyed() || win.webContents.isDestroyed()) return
-  menuIsOpen = false
-  win.webContents.send('window:dismiss-menu')
+function forgetContents(contents) {
+  if (contents) openIds.delete(contents.id)
 }
 
-module.exports = { setMenuOpen, resetMenuSession, dismissMenu }
+module.exports = { setMenuOpen, dismissContents, forgetContents }

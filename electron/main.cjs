@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron')
+const { app, BaseWindow } = require('electron')
 const { createWindow } = require('./window/create-window.cjs')
 const { registerIpc } = require('./ipc/register.cjs')
 
@@ -7,7 +7,7 @@ registerIpc()
 app.whenReady().then(() => {
   createWindow()
   app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow()
+    if (BaseWindow.getAllWindows().length === 0) createWindow()
   })
 })
 

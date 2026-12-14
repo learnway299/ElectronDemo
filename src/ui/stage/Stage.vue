@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { desktop } from '../../features/desktop.js'
 import { createDrops } from '../../features/drops/drops.js'
+import { reportDrop } from '../../features/drops/reportDrop.js'
 import './stage.css'
 
 const canvasRef = ref(null)
@@ -13,7 +14,10 @@ let stopMetrics = () => {}
 function onPointerDown(event) {
   if (event.button !== 0) return
   const rect = event.currentTarget.getBoundingClientRect()
-  drops?.spawn(event.clientX - rect.left, event.clientY - rect.top)
+  const x = event.clientX - rect.left
+  const y = event.clientY - rect.top
+  drops?.spawn(x, y)
+  reportDrop(x, y)
 }
 
 onMounted(() => {

@@ -8,6 +8,37 @@
   position: relative;
 }
 
+.page-menu {
+  position: absolute;
+  z-index: 30;
+  top: 8px;
+  left: 12px;
+  -webkit-app-region: no-drag;
+}
+
+.page-menu .menu-button {
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  cursor: default;
+}
+
+.page-menu .menu-button:hover {
+  background: var(--hover);
+}
+
+.page-menu .caret {
+  font-size: 10px;
+  color: var(--muted);
+}
+
 .menu {
   position: absolute;
   top: calc(100% + 6px);

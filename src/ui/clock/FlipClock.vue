@@ -15,7 +15,7 @@ function limits() {
   const frame = node?.closest('.window')
   if (!node || !frame) return null
   return {
-    minY: 40,
+    minY: 0,
     maxX: frame.clientWidth - node.offsetWidth,
     maxY: frame.clientHeight - node.offsetHeight,
   }
@@ -36,7 +36,11 @@ function onPointerDown(event) {
     x: x.value,
     y: y.value,
   }
-  event.currentTarget.setPointerCapture(event.pointerId)
+  try {
+    event.currentTarget.setPointerCapture(event.pointerId)
+  } catch {
+    drag = null
+  }
 }
 
 function onPointerMove(event) {
@@ -71,7 +75,7 @@ onBeforeUnmount(() => {
   <div
     ref="root"
     class="flip-clock"
-    :class="shape"
+    :class="{ round: shape === 'round' }"
     :style="{ transform: `translate(${x}px, ${y}px)` }"
     role="group"
     aria-label="当前时间"

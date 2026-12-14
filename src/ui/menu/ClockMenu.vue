@@ -8,7 +8,7 @@ const { visible, shape } = useClock()
 <template>
   <div class="menu clock-menu" @pointerdown.stop>
     <button id="menu-clock" type="button" class="menu-item" role="switch" :aria-checked="visible" @click="toggleVisible">
-      <span>时钟</span>
+      <span>时间</span>
       <span class="switch" :class="{ on: visible }"><span class="thumb"></span></span>
     </button>
     <button
@@ -17,11 +17,11 @@ const { visible, shape } = useClock()
       type="button"
       class="menu-item"
       role="switch"
-      :aria-checked="shape === 'circle'"
+      :aria-checked="shape === 'round'"
       @click="toggleShape"
     >
-      <span>圆形</span>
-      <span class="switch" :class="{ on: shape === 'circle' }"><span class="thumb"></span></span>
+      <span>圆角</span>
+      <span class="switch" :class="{ on: shape === 'round' }"><span class="thumb"></span></span>
     </button>
   </div>
 </template>

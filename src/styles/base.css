@@ -38,6 +38,8 @@ canvas {
   --line: rgba(255, 255, 255, 0.12);
   --drop: rgba(176, 214, 255, 0.92);
   --drop-splash: rgba(198, 226, 255, 0.9);
+  --hint: rgba(176, 214, 255, 0.32);
+  --hint-line: #b0d6ff;
   color-scheme: dark;
 }
 
@@ -49,6 +51,8 @@ canvas {
   --line: rgba(0, 0, 0, 0.12);
   --drop: rgba(36, 98, 168, 0.82);
   --drop-splash: rgba(36, 98, 168, 0.72);
+  --hint: rgba(120, 186, 242, 0.4);
+  --hint-line: #2f86d6;
   color-scheme: light;
 }
 
